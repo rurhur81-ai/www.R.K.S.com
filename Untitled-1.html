@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Loving Memory | 2025</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #030508;
+            --blue-gradient: linear-gradient(135deg, #7dd3fc, #38bdf8, #0369a1);
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(125, 211, 252, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* Background Winds */
+        #windCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.25; }
+
+        /* Interactive Sky Blue Gradient Text */
+        .sky-text {
+            background: var(--blue-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 10s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Scrolling Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease-out;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        /* Hero Section */
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); text-align: center; }
+
+        /* Audio Control */
+        #audio-ui {
+            position: fixed; bottom: 30px; left: 30px; z-index: 100; cursor: pointer;
+            padding: 10px 20px; background: var(--glass); border: 1px solid var(--border); border-radius: 50px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; width: 100%; max-width: 1100px;
+        }
+        .photo-card {
+            height: 350px; background: var(--glass); border: 1px solid var(--border);
+            overflow: hidden; cursor: pointer; position: relative;
+        }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.5s; }
+        .photo-card:hover img { opacity: 1; transform: scale(1.05); }
+
+        /* Lightroom Modal (Popup) */
+        #lightroom-modal {
+            display: none; position: fixed; z-index: 1000; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+            justify-content: center; align-items: center;
+        }
+        #modal-img { max-width: 90% ; max-height: 80vh; border: 2px solid var(--border); }
+        .close-btn { position: absolute; top: 20px; right: 40px; font-size: 40px; cursor: pointer; }
+
+        /* Tribute Wall */
+        textarea {
+            width: 100%; height: 120px; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+            padding: 20px; color: #7dd3fc; margin: 20px 0; outline: none;
+        }
+        .btn { border: 1px solid #7dd3fc; background: transparent; padding: 15px 40px; cursor: pointer; }
+
+        #messages { margin-top: 50px; width: 100%; max-width: 600px; text-align: left; }
+        .msg { padding: 15px; border-bottom: 1px solid var(--border); font-style: italic; }
+
+        footer { padding: 60px; text-align: center; font-size: 0.8rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="windCanvas"></canvas>
+    
+    <!-- Piano Music -->
+    <audio id="pianoAudio" loop>
+        <source src="https://www.chosic.com" type="audio/mpeg">
+    </audio>
+
+    <div id="audio-ui" onclick="toggleMusic()">
+        <span class="sky-text" id="music-status">Play Soft Piano 🎹</span>
+    </div>
+
+    <section class="hero visible">
+        <h1 class="sky-text">In Loving Memory</h1>
+        <p class="sky-text" style="letter-spacing: 5px;">FOREVER IN OUR HEART ❤️</p>
+    </section>
+
+    <section id="bio">
+        <div style="max-width: 800px; text-align: center; background: var(--glass); padding: 50px; border: 1px solid var(--border);">
+            <h2 class="sky-text" style="font-family: 'Playfair Display'; font-size: 2.5rem; margin-bottom: 20px;">A Life with R.K.S</h2>
+            <p class="sky-text">Your presence was a gift, and your memory is a treasure. Though you left us in 2025, the winds of time will never blow away the love we hold for you. I don't know, how many friends I have made in my life but the thing i have realized with you was different.</p>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery">
+        <h2 class="sky-text" style="margin-bottom: 40px; font-family: 'Playfair Display'; font-size: 2.5rem;">Memories</h2>
+        <div class="gallery-grid">
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/F45Nrq9d/Screenshot-2026-03-16-195103.png" alt="Memory 1"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/TxkhfSN3/Screenshot-2026-02-01-155157.png" alt="Memory 2"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/hR4008bD/Screenshot-2026-03-16-194345.png" alt="Memory 3"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/dsVcn89f/Screenshot-2026-03-16-194405.png" alt="Memory 3"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/TjmhCj2/Screenshot-2026-03-16-194354.png" alt="Memory 3"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/tP2n7VRg/Screenshot-2026-03-16-194419.png" alt="Memory 3"></div>
+            <div class="photo-card" onclick="openLightroom(this)"><img src="https://i.ibb.co/Df9cVBX9/Screenshot-2026-03-16-194454.png" alt="Memory 3"></div>
+        </div>
+    </section>
+
+    <!-- Lightroom Popup Container -->
+    <div id="lightroom-modal" onclick="closeLightroom()">
+        <span class="close-btn sky-text">&times;</span>
+        <img id="modal-img" src="" alt="Full size view">
+        <div id="modal-caption" class="sky-text" style="position: absolute; bottom: 50px;"></div>
+    </div>
+
+    <!-- Tribute Section -->
+    <section id="tributes">
+        <h2 class="sky-text" style="font-family: 'Playfair Display'; font-size: 2.5rem;">Tribute Wall</h2>
+        <div style="width: 100%; max-width: 600px; text-align: center;">
+            <textarea id="msgInput" placeholder="Leave a message or a flower..."></textarea>
+            <button class="btn sky-text" onclick="postMsg()">Leave a Flower 🌸</button>
+        </div>
+        <div id="messages">
+            <div class="msg sky-text">"Our world is quieter without you. 🌸"</div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="sky-text">My Bro . R.K.S</span>
+    </footer>
+
+    <script>
+        // 1. Piano Music Control
+        const audio = document.getElementById('pianoAudio');
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); document.getElementById('music-status').innerText = "Music On"; }
+            else { audio.pause(); document.getElementById('music-status').innerText = "Music Off"; }
+        }
+
+        // 2. Lightroom (Popup) Effect
+        const modal = document.getElementById('lightroom-modal');
+        const modalImg = document.getElementById('modal-img');
+        function openLightroom(element) {
+            modal.style.display = "flex";
+            modalImg.src = element.querySelector('img').src;
+        }
+        function closeLightroom() { modal.style.display = "none"; }
+
+        // 3. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // 4. Wind Animation
+        const canvas = document.getElementById('windCanvas');
+        const ctx = canvas.getContext('2d');
+        let lines = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        class Wind {
+            constructor() { this.reset(); }
+            reset() { this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.w = Math.random()*100+50; this.s = Math.random()*0.3+0.1; }
+            draw() {
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.15)';
+                ctx.beginPath(); ctx.moveTo(this.x, this.y); ctx.lineTo(this.x+this.w, this.y); ctx.stroke();
+                this.x += this.s; if(this.x > canvas.width) this.reset();
+            }
+        }
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); lines.forEach(l => l.draw()); requestAnimationFrame(animate); }
+        resize(); for(let i=0; i<50; i++) lines.push(new Wind()); animate();
+        window.onresize = resize;
+
+        // 5. Post Message Logic
+        function postMsg() {
+            const input = document.getElementById('msgInput');
+            if(input.value.trim() !== "") {
+                const div = document.createElement('div');
+                div.className = 'msg sky-text';
+                div.innerHTML = `"${input.value}" 🌸`;
+                document.getElementById('messages').prepend(div);
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
